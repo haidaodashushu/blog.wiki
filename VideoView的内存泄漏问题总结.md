@@ -5,7 +5,7 @@
 1、一开始刚刚完成这个Activity是没有的，是在后面加上MediaController对象时，才发生的内存泄漏（庆幸）。
 2、接下来查看源码，发现设置MediaController的代码跟SubtitleController并没有直接的逻辑关系。
 3、点开PlayerBase$1右边的+号，
-
+![](https://github.com/haidaodashushu/blog/blob/master/Screenshot_2018-08-01-18-56-49.png)
 继续分析：
 发现是IAppOpsCallBack对象持有了。该对象为跨进程使用。
 
